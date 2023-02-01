@@ -43,6 +43,8 @@ xzgrep -v '#' 1091.vcf.gz | wc -l
 
 Example output for 1091: 59204179
 
+I also checked that after I removed headers, that I had not lost any data.
+
 ## Index VCF files
 
 Let's create a script to index all the files (gives them a .csi ending). You have to index the files before you perform a merge. We'll use 'bcftools' to manipulate our VCF files.
