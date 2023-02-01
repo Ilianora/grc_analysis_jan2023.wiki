@@ -37,6 +37,10 @@ sbatch indexvcf.sh
 Now that we have our indexed files, let's merge our VCFs.
 
 ```
+nano mergevcf.sh
+```
+
+```
 #!/bin/bash
 #SBATCH -J mergevcfs
 #SBATCH --nodes=1
@@ -51,4 +55,8 @@ Now that we have our indexed files, let's merge our VCFs.
 module load bcftools/1.14
 
 bcftools merge -l mergevcfnames.txt -o merged_vcfs.vcf.gz --threads 2
+```
+
+```
+sbatch mergevcf.sh
 ```
