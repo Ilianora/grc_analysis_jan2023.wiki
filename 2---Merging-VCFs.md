@@ -4,6 +4,34 @@ Now that the files are uploaded onto the server, I am going to make a text file 
 ls *.gz > mergevcfnames.txt
 ```
 
+Let's remove headers from our VCF files.
+
+```
+nano removeheaders.sh
+```
+
+```
+#!/bin/bash
+#SBATCH -J noheaders_mh
+#SBATCH --nodes=1
+#SBATCH --ntasks=2
+#SBATCH -A XX
+#SBATCH --qos=XX
+#SBATCH --partition=XX
+#SBATCH -t 24:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=mhennige@vols.utk.edu
+
+for h in *.vcf.gz
+do
+xzgrep -v '#' ${h} > noheader_${h}
+done
+```
+
+```
+sbatch removeheaders.sh
+```
+
 Let's create a script to index all the files (gives them a .csi ending). You have to index the files before you perform a merge. We'll use 'bcftools' to manipulate our VCF files.
 
 ```
