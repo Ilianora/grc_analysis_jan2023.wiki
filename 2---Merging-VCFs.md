@@ -33,6 +33,16 @@ done
 sbatch removeheaders.sh
 ```
 
+## Count SNPs per file
+
+To count SNPs per file, we're going to use `grep` piped with `wc`. You can write this into an sbatch file to concatenate all the snp numbers into a file.
+
+```
+xzgrep -v '#' 1091.vcf.gz | wc -l
+```
+
+Example output for 1091: 59204179
+
 ## Index VCF files
 
 Let's create a script to index all the files (gives them a .csi ending). You have to index the files before you perform a merge. We'll use 'bcftools' to manipulate our VCF files.
