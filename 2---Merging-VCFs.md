@@ -13,7 +13,7 @@ nano removeheaders.sh
 
 ```
 #!/bin/bash
-#SBATCH -J noheaders_mh
+#SBATCH -J zipnoheader_mh
 #SBATCH --nodes=1
 #SBATCH --ntasks=2
 #SBATCH -A XX
@@ -23,9 +23,10 @@ nano removeheaders.sh
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=mhennige@vols.utk.edu
 
-for h in *.vcf.gz
+for i in $(find -L ./ -type f -name "*.vcf.gz" | while read F; do basename $F | rev | cut -c 8- | rev; done | sort | uniq)
 do
-xzgrep -v '#' ${h} > noheader_${h}
+echo $i
+bcftools view ${i}.vcf.gz -O z --no-header -o noheader_${i}.vcf.gz
 done
 ```
 
@@ -77,7 +78,11 @@ done
 sbatch indexvcf.sh
 ```
 
-This did not take very long to run at all.
+This did not take very long to run at all. Once you index the files, you will have zip them in a different format to meet the expectations for `bcftools merge`. To do this, I ran the following:
+
+```
+
+```
 
 ## Merge VCFs
 
