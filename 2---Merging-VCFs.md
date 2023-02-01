@@ -55,7 +55,7 @@ nano indexvcf.sh
 
 module load bcftools/1.14
 
-for v in *vcf.gz
+for v in noheader*
 do
 bcftools index ${v}
 done
