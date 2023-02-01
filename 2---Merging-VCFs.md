@@ -3,6 +3,7 @@ Now that the files are uploaded onto the server, I am going to make a text file 
 ```
 ls *.gz > mergevcfnames.txt
 ```
+## Remove headers
 
 Let's remove headers from our VCF files.
 
@@ -31,6 +32,8 @@ done
 ```
 sbatch removeheaders.sh
 ```
+
+## Index VCF files
 
 Let's create a script to index all the files (gives them a .csi ending). You have to index the files before you perform a merge. We'll use 'bcftools' to manipulate our VCF files.
 
@@ -63,6 +66,8 @@ sbatch indexvcf.sh
 ```
 
 This did not take very long to run at all.
+
+## Merge VCFs
 
 Now that we have our indexed files, let's merge our VCFs.
 
