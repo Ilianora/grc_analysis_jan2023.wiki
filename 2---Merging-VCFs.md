@@ -30,11 +30,11 @@ bcftools index ${v}
 done
 ```
 
-This did not take very long to do.
-
 ```
 sbatch indexvcf.sh
 ```
+
+This did not take very long to run at all.
 
 Now that we have our indexed files, let's merge our VCFs.
 
