@@ -30,6 +30,8 @@ bcftools index ${v}
 done
 ```
 
+This did not take very long to do.
+
 ```
 sbatch indexvcf.sh
 ```
