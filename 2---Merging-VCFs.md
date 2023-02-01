@@ -1,0 +1,54 @@
+Now that the files are uploaded onto the server, I am going to make a text file that contains all the sample names.
+
+```
+ls *.gz > mergevcfnames.txt
+```
+
+Let's create a script to index all the files (gives them a .csi ending). You have to index the files before you perform a merge. We'll use 'bcftools' to manipulate our VCF files.
+
+```
+nano indexvcf.sh
+```
+
+```
+#!/bin/bash
+#SBATCH -J indexvcfs
+#SBATCH --nodes=1
+#SBATCH --ntasks=2
+#SBATCH -A XX
+#SBATCH --qos=XX
+#SBATCH --partition=XX
+#SBATCH -t 24:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=mhennige@vols.utk.edu
+
+module load bcftools/1.14
+
+for v in *vcf.gz
+do
+bcftools index ${v}
+done
+```
+
+```
+sbatch indexvcf.sh
+```
+
+Now that we have our indexed files, let's merge our VCFs.
+
+```
+#!/bin/bash
+#SBATCH -J mergevcfs
+#SBATCH --nodes=1
+#SBATCH --ntasks=8
+#SBATCH -A XX
+#SBATCH --qos=XX
+#SBATCH --partition=XX
+#SBATCH -t 24:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=mhennige@vols.utk.edu
+
+module load bcftools/1.14
+
+bcftools merge -l mergevcfnames.txt -o merged_vcfs.vcf.gz --threads 2
+```
