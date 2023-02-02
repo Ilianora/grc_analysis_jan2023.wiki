@@ -3,36 +3,6 @@ Now that the files are uploaded onto the server, I am going to make a text file 
 ```
 ls *.gz > mergevcfnames.txt
 ```
-## Remove headers
-
-Let's remove headers from our VCF files.
-
-```
-nano removeheaders.sh
-```
-
-```
-#!/bin/bash
-#SBATCH -J zipnoheader_mh
-#SBATCH --nodes=1
-#SBATCH --ntasks=2
-#SBATCH -A XX
-#SBATCH --qos=XX
-#SBATCH --partition=XX
-#SBATCH -t 24:00:00
-#SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=mhennige@vols.utk.edu
-
-for i in $(find -L ./ -type f -name "*.vcf.gz" | while read F; do basename $F | rev | cut -c 8- | rev; done | sort | uniq)
-do
-echo $i
-bcftools view ${i}.vcf.gz -O z --no-header -o noheader_${i}.vcf.gz
-done
-```
-
-```
-sbatch removeheaders.sh
-```
 
 ## Count SNPs per file
 
