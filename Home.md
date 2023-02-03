@@ -4,3 +4,5 @@
 [[2 - Merging VCFs]]
 
 [[3 - PLINK]]
+
+[[4 - GCTA]]
