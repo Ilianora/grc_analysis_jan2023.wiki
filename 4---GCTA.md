@@ -1,5 +1,7 @@
 # Running GREML
 
+https://yanglab.westlake.edu.cn/software/gcta/#GREML
+
 ## Make GRM
 
 Make a new directory for the GCTA analysis for the basic `--reml` analysis.
