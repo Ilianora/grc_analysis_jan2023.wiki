@@ -35,3 +35,17 @@ nano makegrm.sh
 For my pheno file, I referenced how the family and sample ID columns were formatted from my .fam file and applied those to my phenotypes. My phenotypes are ASVs are their counts per animal. The pheno file was saved a a .txt file and I used `scp` to put it on the server.
 
 ## Running `--reml`
+
+Since I have multiple phenotypes, I made a file that contains the number of phenotypes that I have for this.
+
+```
+seq 1 99 >> epi_counts.txt
+```
+
+```
+nano rungreml_mpheno.sh
+```
+
+```
+
+```
